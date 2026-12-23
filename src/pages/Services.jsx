@@ -1,42 +1,33 @@
-import { Check } from 'lucide-react'
-import { Page, Container, Reveal, SectionHead, Button, Label } from '../components/ui.jsx'
+import { Check, Clock } from 'lucide-react'
+import { Page, Container, Reveal, SectionHead } from '../components/ui.jsx'
 import { services } from '../data.js'
 
 export default function Services() {
   return (
     <Page>
-      <Container className="py-20">
-        <SectionHead index="01" label="Услуги" title="Чем могу помочь" text="Стоимость обсуждается под задачу — после короткого знакомства." />
-        <div className="border-b-2 border-ink">
+      <Container className="py-12">
+        <SectionHead eyebrow="Услуги" title="С чем ко мне приходят" text="Стоимость — по договорённости, назову после короткого знакомства. Оценка бесплатная." />
+        <div className="grid gap-4 lg:grid-cols-3">
           {services.map((s, i) => (
-            <Reveal key={s.title}>
-              <article className="grid gap-8 border-t-2 border-ink py-12 md:grid-cols-12">
-                <div className="md:col-span-5">
-                  <div className="flex items-center gap-4">
-                    <span className="font-mono text-sm text-accent">0{i + 1}</span>
-                    <s.icon size={26} strokeWidth={1.5} />
-                  </div>
-                  <h3 className="mt-6 font-display text-3xl font-bold sm:text-4xl">{s.title}</h3>
-                  <p className="mt-4 text-lg text-ink/70">{s.short}</p>
+            <Reveal key={s.title} delay={i * 0.08}>
+              <article className="flex h-full flex-col rounded-4xl bg-white p-3 shadow-soft">
+                <div className={`rounded-3xl ${s.color} p-6`}>
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/70"><s.icon size={22} /></span>
+                  <h3 className="mt-6 text-2xl font-bold tracking-tight">{s.title}</h3>
+                  <p className="mt-2 text-ink/70">{s.short}</p>
                 </div>
-                <ul className="grid gap-px self-start bg-ink/15 sm:grid-cols-2 md:col-span-7">
+                <ul className="space-y-3 p-5">
                   {s.points.map((p) => (
-                    <li key={p} className="flex gap-3 bg-paper p-5">
-                      <Check size={18} className="mt-0.5 shrink-0 text-accent" /> {p}
-                    </li>
+                    <li key={p} className="flex gap-3"><Check size={18} className="mt-0.5 shrink-0 text-emerald-600" /> {p}</li>
                   ))}
-                  <li className="bg-ink p-5 text-paper sm:col-span-2">
-                    <Label className="text-paper/60">Стоимость</Label>
-                    <p className="mt-1 font-display text-lg font-bold">По договорённости</p>
-                  </li>
                 </ul>
+                <p className="mx-5 mt-auto mb-5 flex items-center gap-2 rounded-2xl bg-bg px-4 py-3 text-sm font-medium">
+                  <Clock size={16} className="shrink-0 text-accent" /> {s.timing}
+                </p>
               </article>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-14">
-          <Button to="/contacts">Обсудить задачу</Button>
-        </Reveal>
       </Container>
     </Page>
   )

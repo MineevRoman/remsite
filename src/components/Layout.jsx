@@ -1,9 +1,21 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Send, Mail } from 'lucide-react'
 import { brand, nav } from '../data.js'
-import { Container, Label } from './ui.jsx'
+import { Container, Button } from './ui.jsx'
+
+function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2.5">
+      <img src="/favicon.svg" alt="" className="h-9 w-9" />
+      <span className="leading-tight">
+        <span className="block text-[15px] font-bold">{brand.name}</span>
+        <span className="block text-xs text-muted">{brand.role}</span>
+      </span>
+    </Link>
+  )
+}
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -14,51 +26,45 @@ export function Header() {
   }, [pathname])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-paper/90 backdrop-blur-md">
-      <Container className="flex h-[72px] items-center justify-between">
-        <Link to="/" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center bg-ink font-display text-sm font-bold text-paper">РМ</span>
-          <span className="leading-tight">
-            <span className="block font-display text-sm font-bold">{brand.name}</span>
-            <span className="block font-mono text-[10px] uppercase tracking-[0.15em] text-ink/60">{brand.role}</span>
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-8 md:flex">
-          {nav.slice(1).map((n) => (
-            <NavLink key={n.to} to={n.to} className="relative py-1 text-sm font-medium">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+      <Container className="flex h-16 items-center justify-between rounded-full bg-white/80 shadow-soft backdrop-blur-xl sm:px-4">
+        <Logo />
+        <nav className="hidden items-center gap-1 md:flex">
+          {nav.map((n) => (
+            <NavLink key={n.to} to={n.to} className="relative rounded-full px-4 py-2 text-sm font-medium">
               {({ isActive }) => (
                 <>
-                  {n.label}
-                  {isActive && <motion.span layoutId="nav-line" className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-accent" />}
+                  {isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-bg" transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }} />}
+                  <span className="relative">{n.label}</span>
                 </>
               )}
             </NavLink>
           ))}
-          <a href={brand.telegram} target="_blank" rel="noreferrer" className="font-mono text-sm hover:text-accent">Telegram {brand.telegramHandle}</a>
         </nav>
-
-        <button className="md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Меню">
-          {open ? <X /> : <Menu />}
+        <a href={brand.telegram} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent md:inline-flex">
+          <Send size={15} /> Написать
+        </a>
+        <button className="grid h-10 w-10 place-items-center rounded-full bg-bg md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Меню">
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
       </Container>
 
       <AnimatePresence>
         {open && (
           <motion.nav
-            initial={{ height: 0 }}
-            animate={{ height: 'auto' }}
-            exit={{ height: 0 }}
-            className="overflow-hidden border-t-2 border-ink bg-paper md:hidden"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            className="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-4xl bg-white p-3 shadow-soft md:hidden"
           >
-            <Container className="flex flex-col py-4">
-              {nav.map((n) => (
-                <NavLink key={n.to} to={n.to} end className={({ isActive }) => `border-b border-ink/15 py-4 font-display text-xl font-bold ${isActive ? 'text-accent' : ''}`}>
-                  {n.label}
-                </NavLink>
-              ))}
-              <a href={brand.telegram} target="_blank" rel="noreferrer" className="pt-4 font-mono">Telegram {brand.telegramHandle}</a>
-            </Container>
+            {nav.map((n) => (
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => `rounded-2xl px-4 py-3.5 text-lg font-semibold ${isActive ? 'bg-bg text-accent' : ''}`}>
+                {n.label}
+              </NavLink>
+            ))}
+            <a href={brand.telegram} target="_blank" rel="noreferrer" className="mt-1 flex items-center justify-center gap-2 rounded-2xl bg-ink px-4 py-3.5 font-semibold text-white">
+              <Send size={17} /> Написать в Telegram
+            </a>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -67,28 +73,29 @@ export function Header() {
 }
 
 export function Footer() {
+  const { pathname } = useLocation()
   return (
-    <footer className="bg-ink text-paper">
-      <Container className="py-16 sm:py-24">
-        <Label className="text-paper/50">Связаться</Label>
-        <p className="mt-6 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-          Есть сайт, который пора обновить? <span className="text-accent">Напишите.</span>
-        </p>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          <a href={`mailto:${brand.email}`} className="group flex items-center justify-between border-t border-paper/25 pt-5 text-xl hover:text-accent sm:text-2xl">
-            {brand.email} <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </a>
-          <a href={brand.telegram} target="_blank" rel="noreferrer" className="group flex items-center justify-between border-t border-paper/25 pt-5 text-xl hover:text-accent sm:text-2xl">
-            Telegram {brand.telegramHandle} <ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </a>
-        </div>
-      </Container>
-      <Container className="flex flex-col gap-4 border-t border-paper/15 py-6 font-mono text-xs uppercase tracking-[0.12em] text-paper/50 sm:flex-row sm:justify-between">
+    <footer className="px-3 pb-3">
+      {pathname !== '/contacts' && (
+        <Container className="mb-3">
+          <div className="relative overflow-hidden rounded-4xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
+            <div className="absolute -right-16 -top-16 hidden h-64 w-64 rounded-full bg-accent/90 sm:block" />
+            <div className="relative max-w-xl">
+              <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Расскажите, что не так с вашим сайтом</h2>
+              <p className="mt-4 text-lg text-white/70">Отвечу в течение 10 минут. Оценка задачи — бесплатно.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button href={brand.telegram} target="_blank" rel="noreferrer" variant="accent">Написать в Telegram</Button>
+                <Button to="/contacts" variant="light">Оставить заявку</Button>
+              </div>
+            </div>
+          </div>
+        </Container>
+      )}
+      <Container className="flex flex-col gap-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} {brand.name}</span>
-        <div className="flex gap-6">
-          {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="hover:text-paper">{n.label}</Link>
-          ))}
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <a href={`mailto:${brand.email}`} className="inline-flex items-center gap-1.5 hover:text-ink"><Mail size={15} /> {brand.email}</a>
+          <a href={brand.telegram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink"><Send size={15} /> {brand.telegramHandle}</a>
         </div>
       </Container>
     </footer>

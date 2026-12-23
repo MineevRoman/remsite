@@ -1,0 +1,4 @@
+body { width: 1440px; height: 1000px; overflow: hidden; margin: 0; }
+marquee { font: bold 14px Arial; }
+table { border-collapse: collapse; }
+.blink { animation: none; color: red; font-weight: bold; }

@@ -1,38 +1,25 @@
 @import "tailwindcss";
 @import "@fontsource-variable/onest";
-@import "@fontsource/unbounded/500.css";
-@import "@fontsource/unbounded/700.css";
-@import "@fontsource/jetbrains-mono/400.css";
 
 @theme {
-  --color-paper: #f2efe9;
-  --color-ink: #141414;
-  --color-accent: #ff4d00;
+  --color-bg: #f6f5f2;
+  --color-ink: #16161a;
+  --color-muted: #6b6b74;
+  --color-accent: #ff5a36;
+  --color-peach: #ffe7dc;
+  --color-mint: #dff3e6;
+  --color-lilac: #ece8ff;
+  --color-sky: #e3eefc;
+  --color-butter: #fff3c9;
   --font-sans: "Onest Variable", system-ui, sans-serif;
-  --font-display: "Unbounded", "Onest Variable", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --animate-marquee: marquee 40s linear infinite;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
+  --radius-4xl: 2rem;
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-paper); color: var(--color-ink); }
+body { background: var(--color-bg); color: var(--color-ink); overflow-x: clip; }
 ::selection { background: var(--color-accent); color: #fff; }
-
-/* лёгкое «бумажное» зерно */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,11 +1,11 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
-import { Page, Container, Reveal, Button, Marquee, RotatingWord, Counter, SectionHead, Label } from '../components/ui.jsx'
-import { services, facts, perks, legacy, stack } from '../data.js'
+import { ArrowUpRight, Send } from 'lucide-react'
+import { Page, Container, Reveal, Button, Card, Tag, RotatingWord, BeforeAfter, SectionHead } from '../components/ui.jsx'
+import { brand, services, facts, cases, steps } from '../data.js'
 
 const rise = (delay) => ({
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
 })
@@ -14,93 +14,118 @@ export default function Home() {
   return (
     <Page>
       {/* Hero */}
-      <Container className="grid gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <motion.div {...rise(0)} className="mb-8 flex items-center gap-3">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-            <Label>Фриланс · веб-разработка · открыт к проектам</Label>
+      <Container className="grid items-center gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-2">
+        <div>
+          <motion.div {...rise(0)}>
+            <Tag><span className="h-2 w-2 rounded-full bg-emerald-500" /> Открыт к проектам</Tag>
           </motion.div>
-          <motion.h1 {...rise(0.08)} className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.5rem]">
-            Делаю сайты,
-            <br />
-            которые <RotatingWord words={['работают', 'продают', 'летают', 'не стыдно']} />
+          <motion.h1 {...rise(0.08)} className="mt-6 text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            Сделаю вашему сайту <RotatingWord words={['ремонт', 'переезд', 'апгрейд', 'перезагрузку']} />
           </motion.h1>
-          <motion.p {...rise(0.18)} className="mt-8 max-w-xl text-lg text-ink/70 sm:text-xl">
-            Создаю новые сайты, беру на поддержку старые и переношу их на современный движок. Для компаний, которым нужен результат, а не головная боль.
+          <motion.p {...rise(0.16)} className="mt-6 max-w-lg text-lg text-muted">
+            Делаю новые сайты, переношу старые на современный движок и беру на поддержку. Вы общаетесь напрямую со мной — без менеджеров и посредников.
           </motion.p>
-          <motion.div {...rise(0.28)} className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <motion.div {...rise(0.24)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button to="/contacts">Обсудить проект</Button>
-            <Button to="/services" variant="ghost">Что я делаю</Button>
+            <Button href={brand.telegram} target="_blank" rel="noreferrer" variant="light">Telegram</Button>
           </motion.div>
         </div>
-
-        {/* Карточка «было → стало» */}
-        <motion.div {...rise(0.35)} className="border-2 border-ink bg-white/60 p-6 lg:col-span-4">
-          <Label>Переезд</Label>
-          <ul className="mt-4 space-y-1.5 font-mono text-sm text-ink/50">
-            {legacy.map((l) => (
-              <li key={l} className="line-through decoration-accent decoration-2">{l}</li>
-            ))}
-          </ul>
-          <div className="my-5 h-0.5 bg-ink" />
-          <p className="font-display text-2xl font-bold leading-tight">Современный, быстрый и понятный сайт</p>
-          <p className="mt-2 text-sm text-ink/60">Без потери контента и позиций в поиске.</p>
+        <motion.div {...rise(0.3)}>
+          <BeforeAfter before={cases[1].before} after={cases[1].after} alt={cases[1].title} start={55} />
+          <p className="mt-3 text-center text-sm text-muted">← Потяните ползунок · концепт редизайна</p>
         </motion.div>
       </Container>
 
-      <Marquee items={stack} />
-
-      {/* Услуги */}
-      <Container className="py-24">
-        <SectionHead index="01" label="Услуги" title="Три направления — одна точка входа" text="От нуля до работающего сайта, от старого движка до современного." />
-        <div className="grid border-2 border-ink md:grid-cols-3">
+      {/* Bento: услуги + факты */}
+      <Container className="pb-24">
+        <div className="grid gap-4 md:grid-cols-6">
           {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08} className="border-ink not-last:border-b-2 md:not-last:border-r-2 md:not-last:border-b-0">
-              <Link to="/services" className="group relative flex h-full flex-col overflow-hidden p-7">
-                <span className="absolute inset-0 translate-y-full bg-accent transition-transform duration-500 ease-out group-hover:translate-y-0" />
-                <div className="relative flex items-start justify-between">
-                  <span className="font-mono text-sm">0{i + 1}</span>
-                  <s.icon size={28} strokeWidth={1.5} />
+            <Reveal key={s.title} delay={i * 0.06} className={i === 0 ? 'md:col-span-3 md:row-span-2' : 'md:col-span-3'}>
+              <Link to="/services" className={`group flex h-full flex-col rounded-4xl ${s.color} p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-8`}>
+                <div className="flex items-start justify-between">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/70"><s.icon size={22} /></span>
+                  <ArrowUpRight className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
-                <h3 className="relative mt-16 font-display text-2xl font-bold">{s.title}</h3>
-                <p className="relative mt-3 text-ink/70 group-hover:text-ink">{s.short}</p>
-                <span className="relative mt-8 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wide">
-                  Подробнее <ArrowUpRight size={16} />
-                </span>
+                <h3 className={`mt-8 font-bold tracking-tight ${i === 0 ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}>{s.title}</h3>
+                <p className="mt-2 text-ink/70">{s.short}</p>
+                {i === 0 && (
+                  <ul className="mt-6 space-y-2 text-ink/80">
+                    {s.points.map((p) => <li key={p}>• {p}</li>)}
+                  </ul>
+                )}
+                <p className="mt-auto pt-6 text-sm font-semibold">{s.timing}</p>
+              </Link>
+            </Reveal>
+          ))}
+          {facts.map((f, i) => (
+            <Reveal key={f.label} delay={0.1 + i * 0.05} className="md:col-span-3 lg:col-span-3 xl:col-span-3">
+              <Card className="flex h-full items-center gap-5">
+                <span className={`shrink-0 rounded-2xl ${f.color} px-4 py-3 text-xl font-bold sm:text-2xl`}>{f.value}</span>
+                <span className="text-muted">{f.label}</span>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+
+      {/* Работы */}
+      <Container className="pb-24">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <SectionHead eyebrow="Работы" title="Было → стало" text="Концепты редизайна: как я переделываю устаревшие сайты." />
+          <Reveal className="mb-10"><Button to="/work" variant="light">Все работы</Button></Reveal>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {cases.map((c, i) => (
+            <Reveal key={c.id} delay={i * 0.08}>
+              <Link to={`/work#${c.id}`} className="group block rounded-4xl bg-white p-3 shadow-soft transition-transform duration-300 hover:-translate-y-1">
+                <div className="relative overflow-hidden rounded-3xl">
+                  <img src={c.after} alt={c.title} className="aspect-[1440/1000] w-full object-cover transition-opacity duration-500 group-hover:opacity-0" />
+                  <img src={c.before} alt="" className="absolute inset-0 aspect-[1440/1000] w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                </div>
+                <div className="flex items-center justify-between px-3 pt-4 pb-2">
+                  <div>
+                    <p className="text-sm text-muted">{c.industry}</p>
+                    <p className="font-semibold">{c.title}</p>
+                  </div>
+                  <span className="rounded-full bg-bg px-3 py-1 text-xs text-muted">наведите — было</span>
+                </div>
               </Link>
             </Reveal>
           ))}
         </div>
       </Container>
 
-      {/* Факты */}
-      <Container className="pb-24">
-        <SectionHead index="02" label="Условия" title="Коротко о том, как со мной работать" />
-        <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
-          {facts.map((f, i) => (
-            <Reveal key={f.label} delay={i * 0.06} className="border-l-2 border-ink pl-5">
-              <div className="font-display text-5xl font-bold sm:text-6xl">
-                <Counter to={f.value} suffix={f.suffix} />
+      {/* Обо мне + процесс */}
+      <Container className="pb-16">
+        <div className="grid gap-4 lg:grid-cols-5">
+          <Reveal className="lg:col-span-2">
+            <Card className="h-full bg-butter shadow-none">
+              <div className="grid h-16 w-16 place-items-center rounded-2xl bg-ink text-xl font-bold text-white">РМ</div>
+              <h3 className="mt-6 text-2xl font-bold">Привет, я Роман</h3>
+              <p className="mt-3 text-ink/75">
+                {brand.experience} делаю и поддерживаю сайты. Работаю сам: вы общаетесь напрямую с тем, кто пишет код, а не с менеджером. Объясняю без лишних терминов и называю цену до начала работ.
+              </p>
+              <a href={brand.telegram} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold hover:text-accent">
+                <Send size={17} /> {brand.telegramHandle}
+              </a>
+            </Card>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:col-span-3">
+            <Card className="h-full">
+              <div className="flex items-center justify-between">
+                <h3 className="text-2xl font-bold">Как работаю</h3>
+                <Link to="/process" className="text-sm font-semibold text-muted hover:text-ink">Подробнее →</Link>
               </div>
-              <p className="mt-2 text-ink/70">{f.label}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-
-      {/* Почему */}
-      <Container className="pb-24">
-        <SectionHead index="03" label="Результат" title="Что получает ваш сайт" />
-        <div className="divide-y-2 divide-ink border-y-2 border-ink">
-          {perks.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.05}>
-              <div className="grid gap-2 py-7 md:grid-cols-12 md:items-baseline">
-                <span className="font-mono text-sm text-accent md:col-span-1">0{i + 1}</span>
-                <h3 className="font-display text-2xl font-bold md:col-span-4">{p.title}</h3>
-                <p className="text-lg text-ink/70 md:col-span-7">{p.text}</p>
-              </div>
-            </Reveal>
-          ))}
+              <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+                {steps.map((s, i) => (
+                  <li key={s.title} className="flex items-center gap-3 rounded-2xl bg-bg p-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-accent shadow-soft">{i + 1}</span>
+                    <span className="font-medium">{s.title}</span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+          </Reveal>
         </div>
       </Container>
     </Page>
