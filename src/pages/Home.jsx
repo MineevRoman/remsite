@@ -100,10 +100,10 @@ export default function Home() {
         <div className="grid gap-4 lg:grid-cols-5">
           <Reveal className="lg:col-span-2">
             <Card className="h-full bg-butter shadow-none">
-              <div className="grid h-16 w-16 place-items-center rounded-2xl bg-ink text-xl font-bold text-white">РМ</div>
-              <h3 className="mt-6 text-2xl font-bold">Привет, я Роман</h3>
+              <img src="/favicon.svg" alt="" className="h-16 w-16" />
+              <h3 className="mt-6 text-2xl font-bold">Кто делает</h3>
               <p className="mt-3 text-ink/75">
-                {brand.experience} делаю и поддерживаю сайты. Работаю сам: вы общаетесь напрямую с тем, кто пишет код, а не с менеджером. Объясняю без лишних терминов и называю цену до начала работ.
+                «{brand.title}» — это один разработчик с опытом {brand.experience}. Работаю сам: вы общаетесь напрямую с тем, кто пишет код, а не с менеджером. Объясняю без лишних терминов и называю цену до начала работ.
               </p>
               <a href={brand.telegram} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold hover:text-accent">
                 <Send size={17} /> {brand.telegramHandle}

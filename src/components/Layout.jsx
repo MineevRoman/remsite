@@ -10,7 +10,7 @@ function Logo() {
     <Link to="/" className="flex items-center gap-2.5">
       <img src="/favicon.svg" alt="" className="h-9 w-9" />
       <span className="leading-tight">
-        <span className="block text-[15px] font-bold">{brand.name}</span>
+        <span className="block text-[15px] font-bold">{brand.title}</span>
         <span className="block text-xs text-muted">{brand.role}</span>
       </span>
     </Link>
@@ -92,7 +92,7 @@ export function Footer() {
         </Container>
       )}
       <Container className="flex flex-col gap-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} {brand.name}</span>
+        <span>© {new Date().getFullYear()} {brand.title} — {brand.role}</span>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <a href={`mailto:${brand.email}`} className="inline-flex items-center gap-1.5 hover:text-ink"><Mail size={15} /> {brand.email}</a>
           <a href={brand.telegram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink"><Send size={15} /> {brand.telegramHandle}</a>

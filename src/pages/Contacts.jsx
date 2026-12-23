@@ -46,7 +46,7 @@ export default function Contacts() {
                 <ArrowUpRight className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             ))}
-            <p className="px-2 text-sm text-muted">{brand.name} · {brand.experience} в разработке сайтов</p>
+            <div className="rounded-4xl bg-white p-6 shadow-soft"><p className="text-sm text-muted">Разработчик</p><p className="mt-1 text-lg font-semibold">{brand.name}</p><p className="mt-1 text-sm text-muted">{brand.experience} в разработке сайтов</p></div>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-3">
