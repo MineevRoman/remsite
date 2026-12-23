@@ -3,7 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { Menu, X, Send, Mail } from 'lucide-react'
 import { brand, nav } from '../data.js'
-import { Container, Button } from './ui.jsx'
+import { Container } from './ui.jsx'
 
 function Logo() {
   return (
@@ -74,28 +74,43 @@ export function Header() {
 
 export function Footer() {
   const { pathname } = useLocation()
+  const contacts = [
+    { icon: Send, label: 'Telegram — быстрее всего', value: brand.telegramHandle, href: brand.telegram, external: true },
+    { icon: Mail, label: 'Почта', value: brand.email, href: `mailto:${brand.email}` },
+  ]
   return (
     <footer className="px-3 pb-3">
       {pathname !== '/contacts' && (
         <Container className="mb-3">
-          <div className="relative overflow-hidden rounded-4xl bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
-            <div className="absolute -right-16 -top-16 hidden h-64 w-64 rounded-full bg-accent/90 sm:block" />
-            <div className="relative max-w-xl">
-              <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Расскажите, что не так с вашим сайтом</h2>
-              <p className="mt-4 text-lg text-white/70">Отвечу в течение 10 минут. Оценка задачи — бесплатно.</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href={brand.telegram} target="_blank" rel="noreferrer" variant="accent">Написать в Telegram</Button>
-                <Button to="/contacts" variant="light">Оставить заявку</Button>
-              </div>
+          <div className="grid gap-6 rounded-4xl bg-peach p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Обсудим ваш сайт?</h2>
+              <p className="mt-3 max-w-md text-lg text-ink/70">Напишите пару слов о задаче — отвечу в течение 10 минут и бесплатно оценю работу.</p>
+              <Link to="/contacts" className="mt-5 inline-block text-sm font-semibold underline underline-offset-4 hover:text-accent">или оставьте заявку на сайте</Link>
+            </div>
+            <div className="grid gap-3">
+              {contacts.map((c) => (
+                <a
+                  key={c.label}
+                  href={c.href}
+                  {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  className="group flex items-center gap-4 rounded-3xl bg-white p-4 shadow-soft transition-transform hover:-translate-y-0.5 sm:p-5"
+                >
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink text-white transition-colors group-hover:bg-accent"><c.icon size={20} /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm text-muted">{c.label}</span>
+                    <span className="block truncate text-lg font-semibold">{c.value}</span>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </Container>
       )}
-      <Container className="flex flex-col gap-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <Container className="flex flex-col gap-2 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} {brand.title} — {brand.role}</span>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <a href={`mailto:${brand.email}`} className="inline-flex items-center gap-1.5 hover:text-ink"><Mail size={15} /> {brand.email}</a>
-          <a href={brand.telegram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink"><Send size={15} /> {brand.telegramHandle}</a>
+          {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-ink">{n.label}</Link>)}
         </div>
       </Container>
     </footer>
