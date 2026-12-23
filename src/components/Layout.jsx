@@ -8,7 +8,7 @@ import { Container } from './ui.jsx'
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <img src="/favicon.svg" alt="" className="h-9 w-9" />
+      <img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" className="h-9 w-9" />
       <span className="leading-tight">
         <span className="block text-[15px] font-bold">{brand.title}</span>
         <span className="block text-xs text-muted">{brand.role}</span>
