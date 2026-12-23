@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'motion/react'
 import { Header, Footer } from './components/Layout.jsx'
-import { Backdrop } from './components/ui.jsx'
 import Home from './pages/Home.jsx'
 import Services from './pages/Services.jsx'
 import Process from './pages/Process.jsx'
@@ -17,7 +16,6 @@ export default function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <Backdrop />
       <Header />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>

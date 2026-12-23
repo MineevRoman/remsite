@@ -1,17 +1,19 @@
-import { Rocket, Wrench, RefreshCw, Gauge, ShieldCheck, Search } from 'lucide-react'
+import { Rocket, Wrench, RefreshCw } from 'lucide-react'
 
 // Все тексты в одном месте — правь здесь
 export const brand = {
-  name: 're:site',
-  tagline: 'Сайты, поддержка и переезд на современный стек.',
-  email: 'hello@example.com',
-  telegram: '@your_handle',
+  name: 'Роман Минеев',
+  role: 'Сайты · поддержка · переезд',
+  email: 'mineevrv@mail.ru',
+  telegram: 'https://t.me/mineevrv',
+  telegramHandle: '@mineevrv',
 }
 
 export const nav = [
   { to: '/', label: 'Главная' },
   { to: '/services', label: 'Услуги' },
   { to: '/process', label: 'Как работаю' },
+  { to: '/contacts', label: 'Контакты' },
 ]
 
 export const services = [
@@ -24,24 +26,33 @@ export const services = [
   {
     icon: RefreshCw,
     title: 'Переезд на новый движок',
-    short: 'Переписываю устаревший сайт на современный стек без потери контента и SEO.',
+    short: 'Переписываю устаревший сайт на современный стек без потери контента и позиций в поиске.',
     points: ['Аудит текущего сайта', 'Перенос страниц и материалов', 'Сохранение адресов и позиций в поиске', 'Ускорение загрузки'],
   },
   {
     icon: Wrench,
     title: 'Администрирование',
     short: 'Беру сайт на поддержку: обновления, правки, резервные копии.',
-    points: ['Правки контента по запросу', 'Обновления и безопасность', 'Резервное копирование', 'Мониторинг доступности'],
+    points: ['Правки контента по запросу', 'Обновления и безопасность', 'Резервное копирование', 'Контроль доступности'],
   },
 ]
 
-export const perks = [
-  { icon: Gauge, title: 'Быстро грузится', text: 'Современный стек и оптимизация — сайт открывается мгновенно даже с телефона.' },
-  { icon: ShieldCheck, title: 'Надёжно', text: 'Резервные копии, обновления и контроль доступности.' },
-  { icon: Search, title: 'Виден в поиске', text: 'Правильная структура и сохранение позиций при переезде.' },
+export const facts = [
+  { value: 24, suffix: ' ч', label: 'отвечаю на заявку' },
+  { value: 0, suffix: ' ₽', label: 'стоит оценка задачи' },
+  { value: 100, suffix: '%', label: 'код и доступы — ваши' },
+  { value: 1, suffix: '', label: 'исполнитель, без посредников' },
 ]
 
-export const stack = ['React', 'Vite', 'Tailwind CSS', 'Motion', 'WordPress → React', 'Tilda → свой код', '1C-Битрикс', 'Cloudflare', 'Vercel', 'Git', 'SEO', 'Адаптив']
+export const perks = [
+  { title: 'Быстро грузится', text: 'Современный стек и оптимизация — сайт открывается сразу, даже с телефона.' },
+  { title: 'Надёжно', text: 'Резервные копии, обновления и контроль доступности.' },
+  { title: 'Виден в поиске', text: 'Правильная структура и сохранение позиций при переезде.' },
+]
+
+export const legacy = ['Joomla 1.5', 'WordPress 4', 'Tilda', 'самописный PHP', 'jQuery-спагетти']
+
+export const stack = ['React', 'Vite', 'Tailwind', 'Motion', 'WordPress', 'Tilda', '1C-Битрикс', 'Cloudflare', 'Vercel', 'Git', 'SEO', 'Адаптив']
 
 export const steps = [
   { title: 'Знакомство', text: 'Созваниваемся или переписываемся, разбираемся в задаче и текущем сайте.' },

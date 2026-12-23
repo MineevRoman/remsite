@@ -1,35 +1,43 @@
-import { Check, ArrowRight } from 'lucide-react'
-import { Page, Reveal, SpotlightCard, SectionTitle, ShimmerButton } from '../components/ui.jsx'
+import { Check } from 'lucide-react'
+import { Page, Container, Reveal, SectionHead, Button, Label } from '../components/ui.jsx'
 import { services } from '../data.js'
 
 export default function Services() {
   return (
     <Page>
-      <SectionTitle eyebrow="Услуги" title="Чем могу помочь" text="Стоимость обсуждается под задачу — после короткого знакомства." />
-      <div className="grid gap-5 lg:grid-cols-3">
-        {services.map((s, i) => (
-          <Reveal key={s.title} delay={i * 0.1}>
-            <SpotlightCard className="flex h-full flex-col">
-              <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500">
-                <s.icon size={22} />
-              </div>
-              <h3 className="text-xl font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-zinc-400">{s.short}</p>
-              <ul className="mt-6 space-y-3 text-sm">
-                {s.points.map((p) => (
-                  <li key={p} className="flex gap-2 text-zinc-300">
-                    <Check size={16} className="mt-0.5 shrink-0 text-emerald-400" /> {p}
+      <Container className="py-20">
+        <SectionHead index="01" label="Услуги" title="Чем могу помочь" text="Стоимость обсуждается под задачу — после короткого знакомства." />
+        <div className="border-b-2 border-ink">
+          {services.map((s, i) => (
+            <Reveal key={s.title}>
+              <article className="grid gap-8 border-t-2 border-ink py-12 md:grid-cols-12">
+                <div className="md:col-span-5">
+                  <div className="flex items-center gap-4">
+                    <span className="font-mono text-sm text-accent">0{i + 1}</span>
+                    <s.icon size={26} strokeWidth={1.5} />
+                  </div>
+                  <h3 className="mt-6 font-display text-3xl font-bold sm:text-4xl">{s.title}</h3>
+                  <p className="mt-4 text-lg text-ink/70">{s.short}</p>
+                </div>
+                <ul className="grid gap-px self-start bg-ink/15 sm:grid-cols-2 md:col-span-7">
+                  {s.points.map((p) => (
+                    <li key={p} className="flex gap-3 bg-paper p-5">
+                      <Check size={18} className="mt-0.5 shrink-0 text-accent" /> {p}
+                    </li>
+                  ))}
+                  <li className="bg-ink p-5 text-paper sm:col-span-2">
+                    <Label className="text-paper/60">Стоимость</Label>
+                    <p className="mt-1 font-display text-lg font-bold">По договорённости</p>
                   </li>
-                ))}
-              </ul>
-              <p className="mt-auto pt-8 text-sm font-medium text-violet-300">Цена — по договорённости</p>
-            </SpotlightCard>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="mt-16 text-center">
-        <ShimmerButton to="/contacts">Обсудить задачу <ArrowRight size={16} /></ShimmerButton>
-      </Reveal>
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-14">
+          <Button to="/contacts">Обсудить задачу</Button>
+        </Reveal>
+      </Container>
     </Page>
   )
 }

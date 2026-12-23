@@ -1,119 +1,108 @@
-import { ArrowRight } from 'lucide-react'
 import { motion } from 'motion/react'
-import { Page, Reveal, ShimmerButton, Marquee, SpotlightCard, RotatingWord, Counter, SectionTitle } from '../components/ui.jsx'
-import { services, perks, stack } from '../data.js'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+import { Page, Container, Reveal, Button, Marquee, RotatingWord, Counter, SectionHead, Label } from '../components/ui.jsx'
+import { services, facts, perks, legacy, stack } from '../data.js'
+
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+})
 
 export default function Home() {
   return (
     <Page>
       {/* Hero */}
-      <section className="flex min-h-[70vh] flex-col items-center justify-center text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-zinc-300"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-          </span>
-          Беру новые проекты
+      <Container className="grid gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <motion.div {...rise(0)} className="mb-8 flex items-center gap-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+            <Label>Фриланс · веб-разработка · открыт к проектам</Label>
+          </motion.div>
+          <motion.h1 {...rise(0.08)} className="font-display text-[2.6rem] font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.5rem]">
+            Делаю сайты,
+            <br />
+            которые <RotatingWord words={['работают', 'продают', 'летают', 'не стыдно']} />
+          </motion.h1>
+          <motion.p {...rise(0.18)} className="mt-8 max-w-xl text-lg text-ink/70 sm:text-xl">
+            Создаю новые сайты, беру на поддержку старые и переношу их на современный движок. Для компаний, которым нужен результат, а не головная боль.
+          </motion.p>
+          <motion.div {...rise(0.28)} className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Button to="/contacts">Обсудить проект</Button>
+            <Button to="/services" variant="ghost">Что я делаю</Button>
+          </motion.div>
+        </div>
+
+        {/* Карточка «было → стало» */}
+        <motion.div {...rise(0.35)} className="border-2 border-ink bg-white/60 p-6 lg:col-span-4">
+          <Label>Переезд</Label>
+          <ul className="mt-4 space-y-1.5 font-mono text-sm text-ink/50">
+            {legacy.map((l) => (
+              <li key={l} className="line-through decoration-accent decoration-2">{l}</li>
+            ))}
+          </ul>
+          <div className="my-5 h-0.5 bg-ink" />
+          <p className="font-display text-2xl font-bold leading-tight">Современный, быстрый и понятный сайт</p>
+          <p className="mt-2 text-sm text-ink/60">Без потери контента и позиций в поиске.</p>
         </motion.div>
+      </Container>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl md:text-7xl"
-        >
-          Делаю сайты,
-          <br />
-          которые <RotatingWord words={['работают', 'продают', 'летают', 'не стыдно показать']} />
-        </motion.h1>
+      <Marquee items={stack} />
 
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-6 max-w-xl text-lg text-zinc-400"
-        >
-          Создание, поддержка и переезд старых сайтов на современный движок. Для компаний, которым нужен результат, а не головная боль.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-10 flex flex-col gap-3 sm:flex-row"
-        >
-          <ShimmerButton to="/contacts">Обсудить проект <ArrowRight size={16} /></ShimmerButton>
-          <ShimmerButton to="/services" variant="ghost">Что я делаю</ShimmerButton>
-        </motion.div>
-      </section>
-
-      {/* Stack marquee */}
-      <section className="my-16">
-        <Marquee items={stack} />
-      </section>
-
-      {/* Numbers */}
-      <section className="my-24 grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[
-          { n: 50, s: '+', l: 'сайтов запущено' },
-          { n: 30, s: '+', l: 'переездов на новый стек' },
-          { n: 99, s: '%', l: 'аптайм на поддержке' },
-          { n: 24, s: 'ч', l: 'ответ на заявку' },
-        ].map((x, i) => (
-          <Reveal key={x.l} delay={i * 0.08}>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center">
-              <div className="text-4xl font-bold text-gradient sm:text-5xl"><Counter to={x.n} suffix={x.s} /></div>
-              <div className="mt-2 text-sm text-zinc-400">{x.l}</div>
-            </div>
-          </Reveal>
-        ))}
-      </section>
-
-      {/* Services preview */}
-      <section className="my-24">
-        <SectionTitle eyebrow="Услуги" title="Три направления — одна точка входа" text="От нуля до работающего сайта, от старого движка до современного." />
-        <div className="grid gap-4 md:grid-cols-3">
+      {/* Услуги */}
+      <Container className="py-24">
+        <SectionHead index="01" label="Услуги" title="Три направления — одна точка входа" text="От нуля до работающего сайта, от старого движка до современного." />
+        <div className="grid border-2 border-ink md:grid-cols-3">
           {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.1}>
-              <SpotlightCard className="h-full">
-                <s.icon className="mb-4 text-violet-400" />
-                <h3 className="text-lg font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm text-zinc-400">{s.short}</p>
-              </SpotlightCard>
+            <Reveal key={s.title} delay={i * 0.08} className="border-ink not-last:border-b-2 md:not-last:border-r-2 md:not-last:border-b-0">
+              <Link to="/services" className="group relative flex h-full flex-col overflow-hidden p-7">
+                <span className="absolute inset-0 translate-y-full bg-accent transition-transform duration-500 ease-out group-hover:translate-y-0" />
+                <div className="relative flex items-start justify-between">
+                  <span className="font-mono text-sm">0{i + 1}</span>
+                  <s.icon size={28} strokeWidth={1.5} />
+                </div>
+                <h3 className="relative mt-16 font-display text-2xl font-bold">{s.title}</h3>
+                <p className="relative mt-3 text-ink/70 group-hover:text-ink">{s.short}</p>
+                <span className="relative mt-8 inline-flex items-center gap-1 text-sm font-semibold uppercase tracking-wide">
+                  Подробнее <ArrowUpRight size={16} />
+                </span>
+              </Link>
             </Reveal>
           ))}
         </div>
-      </section>
+      </Container>
 
-      {/* Perks */}
-      <section className="my-24 grid gap-8 md:grid-cols-3">
-        {perks.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.1}>
-            <div className="flex gap-4">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500">
-                <p.icon size={20} />
+      {/* Факты */}
+      <Container className="pb-24">
+        <SectionHead index="02" label="Условия" title="Коротко о том, как со мной работать" />
+        <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
+          {facts.map((f, i) => (
+            <Reveal key={f.label} delay={i * 0.06} className="border-l-2 border-ink pl-5">
+              <div className="font-display text-5xl font-bold sm:text-6xl">
+                <Counter to={f.value} suffix={f.suffix} />
               </div>
-              <div>
-                <h3 className="font-semibold">{p.title}</h3>
-                <p className="mt-1 text-sm text-zinc-400">{p.text}</p>
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </section>
+              <p className="mt-2 text-ink/70">{f.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
 
-      {/* CTA */}
-      <Reveal>
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-600/30 via-transparent to-cyan-500/20 p-10 text-center sm:p-16">
-          <h2 className="text-3xl font-bold sm:text-4xl">Есть сайт, который пора обновить?</h2>
-          <p className="mx-auto mt-4 max-w-lg text-zinc-300">Расскажите о задаче — оценю бесплатно и предложу варианты.</p>
-          <div className="mt-8"><ShimmerButton to="/contacts">Написать <ArrowRight size={16} /></ShimmerButton></div>
-        </section>
-      </Reveal>
+      {/* Почему */}
+      <Container className="pb-24">
+        <SectionHead index="03" label="Результат" title="Что получает ваш сайт" />
+        <div className="divide-y-2 divide-ink border-y-2 border-ink">
+          {perks.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.05}>
+              <div className="grid gap-2 py-7 md:grid-cols-12 md:items-baseline">
+                <span className="font-mono text-sm text-accent md:col-span-1">0{i + 1}</span>
+                <h3 className="font-display text-2xl font-bold md:col-span-4">{p.title}</h3>
+                <p className="text-lg text-ink/70 md:col-span-7">{p.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
     </Page>
   )
 }
