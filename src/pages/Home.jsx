@@ -1,8 +1,8 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Send } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Page, Container, Reveal, Button, Card, Tag, RotatingWord, BeforeAfter, SectionHead } from '../components/ui.jsx'
-import { brand, services, facts, cases, steps } from '../data.js'
+import { brand, services, facts, cases, steps, team } from '../data.js'
 
 const rise = (delay) => ({
   initial: { opacity: 0, y: 24 },
@@ -20,10 +20,10 @@ export default function Home() {
             <Tag><span className="h-2 w-2 rounded-full bg-emerald-500" /> Открыт к проектам</Tag>
           </motion.div>
           <motion.h1 {...rise(0.08)} className="mt-6 text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            Сделаю вашему сайту <RotatingWord words={['ремонт', 'переезд', 'апгрейд', 'перезагрузку']} />
+            Сделаем вашему сайту <RotatingWord words={['ремонт', 'переезд', 'апгрейд', 'перезагрузку']} />
           </motion.h1>
           <motion.p {...rise(0.16)} className="mt-6 max-w-lg text-lg text-muted">
-            Делаю новые сайты, переношу старые на современный движок и беру на поддержку. Вы общаетесь напрямую со мной — без менеджеров и посредников.
+            Делаем новые сайты, переносим старые на современный движок и берём на поддержку. Вы пишете напрямую разработчику — без менеджеров и посредников.
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button to="/contacts">Обсудить проект</Button>
@@ -71,7 +71,7 @@ export default function Home() {
       {/* Работы */}
       <Container className="pb-24">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <SectionHead eyebrow="Работы" title="Было → стало" text="Концепты редизайна: как я переделываю устаревшие сайты." />
+          <SectionHead eyebrow="Работы" title="Было → стало" text="Концепты редизайна: как мы переделываем устаревшие сайты." />
           <Reveal className="mb-10"><Button to="/work" variant="light">Все работы</Button></Reveal>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
@@ -95,38 +95,52 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* Обо мне + процесс */}
-      <Container className="pb-16">
-        <div className="grid gap-4 lg:grid-cols-5">
-          <Reveal className="lg:col-span-2">
-            <Card className="h-full bg-butter shadow-none">
-              <img src="/favicon.svg" alt="" className="h-16 w-16" />
-              <h3 className="mt-6 text-2xl font-bold">Кто делает</h3>
-              <p className="mt-3 text-ink/75">
-                «{brand.title}» — это один разработчик с опытом {brand.experience}. Работаю сам: вы общаетесь напрямую с тем, кто пишет код, а не с менеджером. Объясняю без лишних терминов и называю цену до начала работ.
-              </p>
-              <a href={brand.telegram} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold hover:text-accent">
-                <Send size={17} /> {brand.telegramHandle}
-              </a>
-            </Card>
-          </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-3">
-            <Card className="h-full">
-              <div className="flex items-center justify-between">
-                <h3 className="text-2xl font-bold">Как работаю</h3>
-                <Link to="/process" className="text-sm font-semibold text-muted hover:text-ink">Подробнее →</Link>
-              </div>
-              <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-                {steps.map((s, i) => (
-                  <li key={s.title} className="flex items-center gap-3 rounded-2xl bg-bg p-3">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-accent shadow-soft">{i + 1}</span>
-                    <span className="font-medium">{s.title}</span>
-                  </li>
-                ))}
-              </ol>
-            </Card>
-          </Reveal>
+      {/* Команда */}
+      <Container className="pb-24">
+        <SectionHead
+          eyebrow="Команда"
+          title="Пишете напрямую разработчику"
+          text="Без менеджеров и испорченного телефона: задачу сразу получает тот, кто будет её делать. В работе используем ИИ-инструменты — они берут на себя рутину, поэтому сайты выходят быстрее, а вы не платите за лишние часы."
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {team.map((m, i) => (
+            <Reveal key={m.name} delay={i * 0.08}>
+              <Card className="h-full">
+                <div className="flex items-center gap-4">
+                  <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${m.color} text-lg font-bold`}>{m.initials}</span>
+                  <div>
+                    <p className="text-lg font-bold leading-tight">{m.name}</p>
+                    <p className="text-sm text-muted">{m.role}</p>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm text-muted">Опыт в разработке — <span className="font-semibold text-ink">{m.experience}</span></p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {m.stack.map((t) => <span key={t} className="rounded-full bg-bg px-3 py-1 text-sm">{t}</span>)}
+                </div>
+              </Card>
+            </Reveal>
+          ))}
         </div>
+      </Container>
+
+      {/* Процесс */}
+      <Container className="pb-16">
+        <Reveal>
+          <Card>
+            <div className="flex items-center justify-between">
+              <h3 className="text-2xl font-bold">Как работаем</h3>
+              <Link to="/process" className="text-sm font-semibold text-muted hover:text-ink">Подробнее →</Link>
+            </div>
+            <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {steps.map((s, i) => (
+                <li key={s.title} className="flex items-center gap-3 rounded-2xl bg-bg p-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-sm font-bold text-accent shadow-soft">{i + 1}</span>
+                  <span className="font-medium">{s.title}</span>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </Reveal>
       </Container>
     </Page>
   )

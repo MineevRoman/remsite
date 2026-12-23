@@ -6,7 +6,7 @@ export default function Services() {
   return (
     <Page>
       <Container className="py-12">
-        <SectionHead eyebrow="Услуги" title="С чем ко мне приходят" text="Стоимость — по договорённости, назову после короткого знакомства. Оценка бесплатная." />
+        <SectionHead eyebrow="Услуги" title="С чем к нам приходят" text="Стоимость — по договорённости, назовём после короткого знакомства. Оценка бесплатная." />
         <div className="grid gap-4 lg:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>

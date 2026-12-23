@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Mail, Send, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { Page, Container, Reveal, SectionHead, Button } from '../components/ui.jsx'
-import { brand, services } from '../data.js'
+import { brand, services, team } from '../data.js'
 
 const field = 'w-full rounded-2xl bg-bg px-4 py-3.5 outline-none ring-2 ring-transparent transition placeholder:text-muted focus:bg-white focus:ring-accent'
 const kinds = [...services.map((s) => s.title), 'Пока не знаю']
@@ -28,7 +28,7 @@ export default function Contacts() {
   return (
     <Page>
       <Container className="py-12">
-        <SectionHead eyebrow="Контакты" title="Расскажите о проекте" text="Отвечу в течение 10 минут. Оценка задачи — бесплатно." />
+        <SectionHead eyebrow="Контакты" title="Расскажите о проекте" text="Ответим в течение 10 минут. Оценка задачи — бесплатно." />
         <div className="grid gap-4 lg:grid-cols-5">
           <Reveal className="space-y-4 lg:col-span-2">
             {links.map((l) => (
@@ -46,7 +46,7 @@ export default function Contacts() {
                 <ArrowUpRight className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             ))}
-            <div className="rounded-4xl bg-white p-6 shadow-soft"><p className="text-sm text-muted">Разработчик</p><p className="mt-1 text-lg font-semibold">{brand.name}</p><p className="mt-1 text-sm text-muted">{brand.experience} в разработке сайтов</p></div>
+            <div className="rounded-4xl bg-white p-6 shadow-soft"><p className="text-sm text-muted">Вам ответит один из нас</p><ul className="mt-3 space-y-3">{team.map((m) => (<li key={m.name} className="flex items-center gap-3"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${m.color} text-sm font-bold`}>{m.initials}</span><span><span className="block font-semibold leading-tight">{m.name}</span><span className="block text-sm text-muted">{m.role}</span></span></li>))}</ul></div>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-3">

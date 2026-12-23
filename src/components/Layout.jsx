@@ -85,7 +85,7 @@ export function Footer() {
           <div className="grid gap-6 rounded-4xl bg-peach p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Обсудим ваш сайт?</h2>
-              <p className="mt-3 max-w-md text-lg text-ink/70">Напишите пару слов о задаче — отвечу в течение 10 минут и бесплатно оценю работу.</p>
+              <p className="mt-3 max-w-md text-lg text-ink/70">Напишите пару слов о задаче — ответим в течение 10 минут и бесплатно оценим работу.</p>
               <Link to="/contacts" className="mt-5 inline-block text-sm font-semibold underline underline-offset-4 hover:text-accent">или оставьте заявку на сайте</Link>
             </div>
             <div className="grid gap-3">
