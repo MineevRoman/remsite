@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from 'motion/react'
+import { motion, useInView, useMotionValue, useMotionValueEvent, useSpring, AnimatePresence } from 'motion/react'
 
 // Плавное появление блока при прокрутке
 export function Reveal({ children, delay = 0, className = '' }) {
@@ -107,7 +107,7 @@ export function Counter({ to, suffix = '' }) {
   const spring = useSpring(mv, { duration: 1800, bounce: 0 })
   const [val, setVal] = useState(0)
   useEffect(() => { if (inView) mv.set(to) }, [inView, to, mv])
-  useEffect(() => spring.on('change', (v) => setVal(Math.round(v))), [spring])
+  useMotionValueEvent(spring, 'change', (v) => setVal(Math.round(v)))
   return <span ref={ref}>{val}{suffix}</span>
 }
 
