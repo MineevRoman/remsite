@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:yc": "pwsh scripts/deploy-yc.ps1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
