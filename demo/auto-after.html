@@ -9,15 +9,15 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:30px 7
 h1{font-size:96px;line-height:.92;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin:26px 0 24px}h1 span{color:#ffd23f}
 .lead{font-size:19px;line-height:1.55;color:#a3a39c;max-width:520px}
 .cta{display:flex;gap:14px;margin-top:34px}.btn{background:#ffd23f;color:#121314;font-weight:800;padding:18px 30px;border-radius:12px;font-size:16px}.ghost{border:1.5px solid #3a3b3d;padding:17px 28px;border-radius:12px;font-weight:600}
-.car{position:absolute;right:-120px;top:230px;width:900px;z-index:1}
-.glow{position:absolute;right:120px;top:300px;width:560px;height:300px;background:radial-gradient(closest-side,rgba(255,210,63,.18),transparent);z-index:0}
+.photo{position:absolute;top:0;right:0;bottom:0;width:62%;background:url(img/car-garage.jpg) 70% center/cover;z-index:0}.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121314 0%,rgba(18,19,20,.6) 35%,rgba(18,19,20,0) 70%)}
+nav{position:relative;z-index:2}.prices{z-index:2}
 .prices{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2a2b2d;background:#18191a}
 .prices div{padding:28px 72px 30px 40px;border-right:1px solid #2a2b2d}.prices div:first-child{padding-left:72px}
 .prices span{color:#a3a39c;font-size:14px}.prices b{display:block;font-size:28px;margin-top:6px}.prices b em{font-style:normal;color:#ffd23f}
 </style></head><body>
-<nav><div class="logo">Гайка<span>.</span></div><div class="links"><span>Услуги</span><span>Цены</span><span>Как проехать</span><span>Отзывы</span></div><span class="ph">Записаться онлайн</span></nav>
-<div class="glow"></div>
-<svg class="car" viewBox="0 0 900 360"><path d="M60 250 L130 140 Q160 95 230 95 H600 Q670 95 710 140 L800 230 H840 Q880 230 880 270 V310 H20 V290 Q20 250 60 250Z" fill="#2a2b2e"/><path d="M190 115 H380 V215 H140Z M410 115 H600 Q640 115 665 150 L715 215 H410Z" fill="#3c4a57"/><path d="M20 290 H880" stroke="#ffd23f" stroke-width="4"/><circle cx="200" cy="310" r="70" fill="#0b0b0c"/><circle cx="200" cy="310" r="34" fill="#55575a"/><circle cx="680" cy="310" r="70" fill="#0b0b0c"/><circle cx="680" cy="310" r="34" fill="#55575a"/><rect x="820" y="245" width="40" height="16" rx="4" fill="#ffd23f"/></svg>
+<nav><div class="logo">Пит-стоп<span>.</span></div><div class="links"><span>Услуги</span><span>Цены</span><span>Как проехать</span><span>Отзывы</span></div><span class="ph">Записаться онлайн</span></nav>
+<div class="photo"></div>
+
 <div class="hero"><span class="chip">Без выходных · 8:00–22:00</span>
 <h1>Ремонт<br>с <span>понятной</span><br>ценой</h1>
 <p class="lead">Смета — в мессенджер до начала работ. Фото и видео замены деталей. Старые запчасти отдаём вам.</p>
