@@ -1,0 +1,87 @@
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Onest;src:url(../../node_modules/@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:Onest;src:url(../../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,sans-serif;background:#ccc;color:#16161a}
+.slide{width:1200px;height:900px;background:#f6f5f2;position:relative;overflow:hidden;margin-bottom:20px;padding:64px}
+.logo{display:flex;align-items:center;gap:14px;font-weight:800;font-size:30px}
+.logo svg{width:52px;height:52px}
+.logo small{display:block;font-size:17px;font-weight:500;color:#6b6b74}
+h1{font-size:76px;line-height:1.02;letter-spacing:-.035em;font-weight:800}
+h2{font-size:54px;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.acc{color:#ff5a36}
+.muted{color:#6b6b74}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 20px;font-size:20px;font-weight:600;box-shadow:0 12px 32px -16px rgba(0,0,0,.25)}
+.dot{width:10px;height:10px;border-radius:50%;background:#22c55e}
+.shot{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);background:#fff}
+.shot img{display:block;width:100%}
+.tag{position:absolute;top:14px;left:14px;font-weight:700;font-size:18px;padding:6px 14px;border-radius:999px;color:#fff}
+.card{background:#fff;border-radius:28px;padding:30px;box-shadow:0 12px 32px -16px rgba(0,0,0,.18)}
+</style></head><body>
+
+<!-- 1. Обложка -->
+<div class="slide" id="s1">
+  <div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#16161a"/><path d="M10 23V9h6a4.5 4.5 0 0 1 0 9h-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="3.2" fill="#ff5a36"/></svg><div>РемСайт<small>ремонт и создание сайтов</small></div></div>
+  <h1 style="margin-top:56px;position:relative;z-index:2">Создание<br>и <span class="acc">редизайн</span><br>сайтов</h1>
+  <p class="muted" style="font-size:26px;margin-top:22px;max-width:520px;line-height:1.4">Лендинги, сайты компаний, переезд старых сайтов на новый движок, поддержка</p>
+  <div style="display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;max-width:540px">
+    <span class="pill"><span class="dot"></span>Ответ за 10 минут</span><span class="pill">Без менеджеров</span><span class="pill">Оценка бесплатно</span>
+  </div>
+  <div class="shot" style="position:absolute;right:-90px;top:150px;width:540px;transform:rotate(4deg)"><img src="../../public/cases/dent-after.webp"></div>
+  <div class="shot" style="position:absolute;right:110px;top:500px;width:470px;transform:rotate(-5deg)"><img src="../../public/cases/auto-after.webp"></div>
+</div>
+
+<!-- 2–4. Было → стало -->
+<template id="case"><div class="slide">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><p class="muted" style="font-size:22px;font-weight:600">{industry} · концепт редизайна</p><h2 style="margin-top:8px">Было <span class="acc">→</span> стало</h2></div>
+    <div class="logo" style="font-size:24px"><svg viewBox="0 0 32 32" style="width:40px;height:40px"><rect width="32" height="32" rx="9" fill="#16161a"/><path d="M10 23V9h6a4.5 4.5 0 0 1 0 9h-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="3.2" fill="#ff5a36"/></svg>РемСайт</div>
+  </div>
+  <div style="position:relative;margin-top:44px;height:640px">
+    <div class="shot" style="position:absolute;left:0;top:0;width:620px;filter:saturate(.95)"><img src="../../public/cases/{id}-before.webp"><span class="tag" style="background:rgba(22,22,26,.85)">Было</span></div>
+    <div class="shot" style="position:absolute;right:0;top:190px;width:700px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)"><img src="../../public/cases/{id}-after.webp"><span class="tag" style="background:#ff5a36">Стало</span></div>
+    <div class="card" style="position:absolute;left:0;bottom:0;width:380px;padding:24px 26px"><p style="font-weight:700;font-size:21px">{point}</p></div>
+  </div>
+</div></template>
+
+<!-- 5. Условия -->
+<div class="slide" id="s5">
+  <h2>Условия <span class="acc">без мелкого шрифта</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px">
+    <div class="card" style="background:#fff3c9;box-shadow:none"><p style="font-size:64px;font-weight:800;letter-spacing:-.03em">10 мин</p><p style="font-size:24px;margin-top:6px">отвечаем на сообщение</p></div>
+    <div class="card" style="background:#e3eefc;box-shadow:none"><p style="font-size:64px;font-weight:800;letter-spacing:-.03em">от 1 недели</p><p style="font-size:24px;margin-top:6px">лендинг при чётких требованиях</p></div>
+    <div class="card" style="background:#dff3e6;box-shadow:none"><p style="font-size:64px;font-weight:800;letter-spacing:-.03em">0 ₽</p><p style="font-size:24px;margin-top:6px">оценка задачи</p></div>
+    <div class="card" style="background:#ffe7dc;box-shadow:none"><p style="font-size:64px;font-weight:800;letter-spacing:-.03em">100%</p><p style="font-size:24px;margin-top:6px">код, домен и доступы — ваши</p></div>
+  </div>
+  <p class="muted" style="font-size:24px;margin-top:40px">Поддержка: правки, обновления, резервная копия раз в неделю.</p>
+  <div class="logo" style="position:absolute;left:64px;bottom:56px"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#16161a"/><path d="M10 23V9h6a4.5 4.5 0 0 1 0 9h-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="22.5" r="3.2" fill="#ff5a36"/></svg><div>РемСайт<small>пишите в сообщения — оценим бесплатно</small></div></div>
+</div>
+
+<!-- 6. Как работаем -->
+<div class="slide" id="s6">
+  <h2>Пишете <span class="acc">напрямую разработчику</span></h2>
+  <p class="muted" style="font-size:25px;margin-top:18px;max-width:900px;line-height:1.4">Без менеджеров и испорченного телефона. ИИ-инструменты берут на себя рутину — делаем быстрее, а вы не платите за лишние часы.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px">
+    <div class="card"><b class="acc" style="font-size:30px">1</b><p style="font-size:26px;font-weight:700;margin-top:10px">Знакомство</p><p class="muted" style="font-size:19px;margin-top:6px">разбираемся в задаче</p></div>
+    <div class="card"><b class="acc" style="font-size:30px">2</b><p style="font-size:26px;font-weight:700;margin-top:10px">Оценка</p><p class="muted" style="font-size:19px;margin-top:6px">объём, сроки, цена</p></div>
+    <div class="card"><b class="acc" style="font-size:30px">3</b><p style="font-size:26px;font-weight:700;margin-top:10px">Макет</p><p class="muted" style="font-size:19px;margin-top:6px">согласуем дизайн</p></div>
+    <div class="card"><b class="acc" style="font-size:30px">4</b><p style="font-size:26px;font-weight:700;margin-top:10px">Разработка</p><p class="muted" style="font-size:19px;margin-top:6px">версии по ссылке</p></div>
+    <div class="card"><b class="acc" style="font-size:30px">5</b><p style="font-size:26px;font-weight:700;margin-top:10px">Запуск</p><p class="muted" style="font-size:19px;margin-top:6px">домен и перенос данных</p></div>
+    <div class="card"><b class="acc" style="font-size:30px">6</b><p style="font-size:26px;font-weight:700;margin-top:10px">Поддержка</p><p class="muted" style="font-size:19px;margin-top:6px">по желанию</p></div>
+  </div>
+  <p style="position:absolute;left:64px;bottom:56px;font-size:26px;font-weight:700">Напишите в сообщения — ищите нас как <span class="acc">«РемСайт»</span></p>
+</div>
+
+<script>
+const cases = [
+  { id: 'build', industry: 'Строительство', point: 'Цены «уточняйте» → цена и срок прямо на первом экране' },
+  { id: 'dent', industry: 'Стоматология', point: 'Запись только по телефону → онлайн-запись за минуту' },
+  { id: 'auto', industry: 'Автосервис', point: 'Пять кнопок и вечная «акция» → одна понятная кнопка и цены' },
+]
+const t = document.getElementById('case').innerHTML
+const s5 = document.getElementById('s5')
+cases.forEach((c, i) => {
+  const d = document.createElement('div'); d.innerHTML = t.replace(/{(\w+)}/g, (_, k) => c[k])
+  const el = d.firstElementChild; el.id = 's' + (i + 2); s5.before(el)
+})
+</script></body></html>
