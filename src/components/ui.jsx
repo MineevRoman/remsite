@@ -57,12 +57,17 @@ export function RotatingWord({ words, interval = 2400 }) {
     const id = setInterval(() => setI((v) => (v + 1) % words.length), interval)
     return () => clearInterval(id)
   }, [words.length, interval])
+  // Все слова лежат в одной ячейке сетки невидимыми — блок всегда шириной с самое длинное слово,
+  // поэтому заголовок не переносится по-разному и контент ниже не прыгает
   return (
-    <span className="relative inline-flex overflow-hidden pb-[0.1em] align-bottom">
+    <span className="relative inline-grid overflow-hidden pb-[0.1em] align-bottom">
+      {words.map((w) => (
+        <span key={w} aria-hidden className="invisible col-start-1 row-start-1">{w}</span>
+      ))}
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={words[i]}
-          className="text-accent"
+          className="col-start-1 row-start-1 text-accent"
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '-100%', opacity: 0 }}
